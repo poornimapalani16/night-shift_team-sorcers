@@ -16,3 +16,5 @@ const omegaAgent = agent({
 
 const result = await runAgent(omegaAgent, "Hello from the real @future-agi/omega-* 1.9.0 packages.");
 console.log("Omega agent output:", result.content);
+// Trigger SonarQube analysis
+// Trigger SonarQube analysis
