@@ -1,0 +1,321 @@
+===============================================================================
+NIGHT SHIFT — MUTATION TESTING NIGHT CREW
+DETAILED SAMPLE RUN LOG
+===============================================================================
+
+!!! IMPORTANT — ILLUSTRATIVE SAMPLE ONLY !!!
+This file demonstrates the level of detail and structure a genuine run log should
+contain. All timestamps, agent actions, mutant IDs, decisions, scores after the
+baseline, and recovery events below are fictional examples. They are NOT evidence
+that these actions occurred. Replace every example with actual captured events
+before using a log for hackathon submission.
+
+PROJECT
+  Project name       : Mutation Testing Night Crew
+  Team               : Sorcers
+  Team code          : BY88G4
+  Orchestrator       : Omega (Future AGI)
+  Coding worker      : Tirion (Sonar)
+  Mutation engine    : Stryker
+  Test runner        : Jest
+  Target repository  : ms (Vercel ms fork)
+  Target branch      : main
+  Example run ID     : SAMPLE-2026-12-22-001
+  Example timezone   : Asia/Kolkata (UTC+05:30)
+  Example run window : 2026-12-22 20:00:00 to 2026-12-23 02:00:00 IST
+  Example duration   : 6 hours (illustrative only)
+
+RUN SUMMARY — EXAMPLE VALUES ONLY
+  Initial mutation score : 85.46%
+  Initial mutants        : 227
+  Initial killed         : 194
+  Initial survived       : 33
+  Example final score    : 90.31%
+  Example final mutants  : 227
+  Example final killed   : 205
+  Example final survived : 22
+  Example improvement    : +4.85 percentage points
+  Example tests          : all passing after final verification
+  Example SonarQube gate : Passed (must be replaced by actual result)
+  Example recovery test  : Passed (must be replaced by actual evidence)
+
+===============================================================================
+EVENT LOG — ILLUSTRATIVE TIMELINE
+===============================================================================
+
+[2026-12-22T20:00:00+05:30] [ORCHESTRATOR] RUN_STARTED
+  Level       : INFO
+  Run ID      : SAMPLE-2026-12-22-001
+  Message     : Night Shift workflow started.
+  Action      : Created run directory and initialized run metadata.
+  Evidence    : runs/SAMPLE-2026-12-22-001/events.jsonl
+  Status      : EXAMPLE ONLY
+
+[2026-12-22T20:00:03+05:30] [ORCHESTRATOR] ENVIRONMENT_CHECK
+  Level       : INFO
+  Message     : Checking Node.js, package manager, repository and required tools.
+  Checks      :
+    - Node.js version detected.
+    - Dependencies available.
+    - Target repository path exists.
+    - Stryker executable exists.
+    - Mutation report output directory is writable.
+  Status      : EXAMPLE ONLY
+
+[2026-12-22T20:01:10+05:30] [ORCHESTRATOR] CHECKPOINT_SAVED
+  Level       : INFO
+  Checkpoint  : cp-0001
+  State file  : runs/state.json
+  Saved       :
+    - runId
+    - currentStage
+    - startedAt
+    - completedTasks
+    - pendingTasks
+  Status      : EXAMPLE ONLY
+
+[2026-12-22T20:02:00+05:30] [SCOUT] AGENT_STARTED
+  Level       : INFO
+  Agent       : Scout
+  Task        : Run Stryker and inspect surviving mutants.
+  Input       : Target repository ../ms, branch main.
+  Model       : [actual provider/model must be recorded]
+  Tools       : run_stryker, parse_surviving
+  Status      : EXAMPLE ONLY
+
+[2026-12-22T20:02:05+05:30] [SCOUT] STRYKER_STARTED
+  Level       : INFO
+  Command     : pnpm exec stryker run
+  Working dir: ../ms
+  Target      : src/index.ts
+  Status      : EXAMPLE ONLY
+
+[2026-12-22T20:04:44+05:30] [SCOUT] STRYKER_COMPLETED
+  Level       : INFO
+  Duration    : 2m39s
+  Total       : 227
+  Killed      : 194
+  Survived    : 33
+  Timed out   : 0
+  No coverage : 0
+  Score       : 85.46%
+  Report JSON : ../ms/reports/mutation/mutation.json
+  Report HTML : ../ms/reports/mutation/mutation.html
+  Note        : These numbers match the known initial baseline in this project.
+  Status      : EXAMPLE LOG ENTRY BASED ON VERIFIED BASELINE
+
+[2026-12-22T20:05:00+05:30] [SCOUT] SURVIVORS_EXTRACTED
+  Level       : INFO
+  Count       : 33
+  Output      : runs/scout/surviving-mutants.json
+  Example     : Mutant IDs and source locations extracted from Stryker JSON.
+  Status      : EXAMPLE ONLY
+
+[2026-12-22T20:08:00+05:30] [SCOUT] TRIAGE_COMPLETED
+  Level       : INFO
+  Message     : Grouped surviving mutants by source location and mutation type.
+  Example groups:
+    - Conditional expression changes
+    - Arithmetic/operator changes
+    - Return-value changes
+    - String literal changes
+  Safety      : No source changes made by Scout.
+  Status      : EXAMPLE ONLY
+
+[2026-12-22T20:10:00+05:30] [FIXER] AGENT_STARTED
+  Level       : INFO
+  Agent       : Fixer
+  Worker      : Tirion
+  Task        : Investigate a selected surviving mutant and propose a test-only fix.
+  Input       : runs/scout/surviving-mutants.json
+  Safety      : Work on a dedicated branch; inspect diff before accepting.
+  Status      : EXAMPLE ONLY
+
+[2026-12-22T20:12:30+05:30] [FIXER] TASK_SELECTED
+  Level       : INFO
+  Example mutant: SAMPLE-MUTANT-017
+  Location    : src/index.ts:42
+  Mutation    : Example conditional boundary change
+  Existing tests: [actual related tests should be listed]
+  Hypothesis  : Existing tests do not cover the boundary case.
+  Status      : EXAMPLE ONLY — mutant ID and details are invented
+
+[2026-12-22T20:18:00+05:30] [FIXER] CHANGE_PROPOSED
+  Level       : INFO
+  Files changed:
+    - src/index.test.ts
+  Change      : Example additional boundary-condition test.
+  Source code changed: No (example)
+  Diff        : artifacts/diffs/sample-mutant-017.diff
+  Review      : Awaiting Tester.
+  Status      : EXAMPLE ONLY
+
+[2026-12-22T20:20:00+05:30] [TESTER] JEST_STARTED
+  Level       : INFO
+  Command     : pnpm test
+  Working dir: ../ms
+  Purpose     : Verify test change and check for regressions.
+  Status      : EXAMPLE ONLY
+
+[2026-12-22T20:21:10+05:30] [TESTER] JEST_COMPLETED
+  Level       : INFO
+  Example result:
+    - Test suites passed: 4
+    - Tests passed: 167
+    - Tests failed: 0
+  Note        : Replace these values with actual post-change output.
+  Status      : EXAMPLE ONLY
+
+[2026-12-22T20:22:00+05:30] [TESTER] STRYKER_RECHECK_STARTED
+  Level       : INFO
+  Command     : pnpm exec stryker run
+  Purpose     : Verify whether the targeted surviving mutant is now killed.
+  Status      : EXAMPLE ONLY
+
+[2026-12-22T20:24:39+05:30] [TESTER] STRYKER_RECHECK_COMPLETED
+  Level       : INFO
+  Example result:
+    - Targeted mutant: killed
+    - Example updated mutation score: 85.90%
+  Evidence    : ../ms/reports/mutation/mutation.json
+  Status      : EXAMPLE ONLY — score is fictional
+
+[2026-12-22T20:25:00+05:30] [JUDGE] REVIEW_STARTED
+  Level       : INFO
+  Agent       : Judge
+  Inputs      :
+    - Original mutant report
+    - Proposed diff
+    - Jest output
+    - Follow-up Stryker report
+  Review rules:
+    - Do not accept a change if tests fail.
+    - Do not accept unrelated or unsafe source changes.
+    - Confirm targeted mutant is killed.
+    - Preserve existing passing tests.
+  Status      : EXAMPLE ONLY
+
+[2026-12-22T20:27:00+05:30] [JUDGE] DECISION_RECORDED
+  Level       : INFO
+  Example decision: ACCEPT
+  Reason      : Example targeted mutant killed and test suite passed.
+  Accepted change: artifacts/diffs/sample-mutant-017.diff
+  Status      : EXAMPLE ONLY
+
+[2026-12-22T20:28:00+05:30] [ORCHESTRATOR] CHECKPOINT_SAVED
+  Level       : INFO
+  Checkpoint  : cp-0002
+  Completed   : sample-task-017
+  Pending     : remaining survivor triage
+  Status      : EXAMPLE ONLY
+
+[2026-12-22T22:00:00+05:30] [RECOVERY_TEST] STOP_REQUESTED
+  Level       : WARN
+  Message     : Simulated process interruption for recovery validation.
+  Last checkpoint: cp-0002
+  Status      : EXAMPLE ONLY — do not claim a real pull-the-plug test
+
+[2026-12-22T22:02:00+05:30] [RECOVERY_TEST] PROCESS_RESTARTED
+  Level       : INFO
+  Message     : Orchestrator restarted and loaded persisted state.
+  State file  : runs/state.json
+  Restored checkpoint: cp-0002
+  Status      : EXAMPLE ONLY
+
+[2026-12-22T22:02:05+05:30] [RECOVERY_TEST] RESUME_VALIDATED
+  Level       : INFO
+  Message     : Previously completed sample-task-017 was not scheduled again.
+  Pending work: remaining survivor triage
+  Evidence    : Compare pre-stop and post-restart state snapshots and task IDs.
+  Status      : EXAMPLE ONLY
+
+[2026-12-23T00:30:00+05:30] [SONARQUBE] QUALITY_GATE_CHECKED
+  Level       : INFO
+  Project     : [actual SonarQube Cloud project URL]
+  Branch      : main
+  Example gate: PASSED
+  Conditions  : [record actual gate conditions and values]
+  Status      : EXAMPLE ONLY — no SonarQube result has been verified here
+
+[2026-12-23T01:50:00+05:30] [TESTER] FINAL_VERIFICATION
+  Level       : INFO
+  Example Jest result: PASS
+  Example Stryker result:
+    - Total mutants: 227
+    - Killed: 205
+    - Survived: 22
+    - Mutation score: 90.31%
+  Reports:
+    - reports/final-mutation.json
+    - reports/final-mutation.html
+  Status      : EXAMPLE ONLY — final figures are fictional
+
+[2026-12-23T01:55:00+05:30] [ORCHESTRATOR] MORNING_REPORT_GENERATED
+  Level       : INFO
+  Output      : reports/morning-report.html
+  Contents    :
+    - Initial and final mutation scores
+    - Mutants killed and surviving
+    - Files changed
+    - Test verification results
+    - Agent activity and decisions
+    - Recovery result
+    - SonarQube result
+    - Remaining risks and recommendations
+  Status      : EXAMPLE ONLY
+
+[2026-12-23T02:00:00+05:30] [ORCHESTRATOR] RUN_COMPLETED
+  Level       : INFO
+  Example duration: 6 hours
+  Example final status: COMPLETED
+  IMPORTANT   : This six-hour timeline is illustrative and does not prove an
+                actual six-hour unattended run.
+  Status      : EXAMPLE ONLY
+
+===============================================================================
+MORNING REPORT — EXAMPLE DISPLAY
+===============================================================================
+
+Run ID: SAMPLE-2026-12-22-001
+Status: Example completed run — NOT ACTUAL EVIDENCE
+
+                         INITIAL       EXAMPLE FINAL
+Mutation score           85.46%        90.31%
+Mutants killed           194           205
+Mutants surviving        33            22
+Total mutants            227           227
+
+Example improvement: +4.85 percentage points
+Example additional mutants killed: 11
+
+Agent summary:
+  Scout  : Baseline mutation report generated and survivors classified.
+  Fixer  : Example test changes proposed through Tirion.
+  Tester : Example Jest and Stryker rechecks passed.
+  Judge  : Example change accepted after verification.
+  Recovery: Example checkpoint restored after restart.
+
+Outstanding work:
+  - Investigate remaining surviving mutants.
+  - Review every AI-generated diff.
+  - Confirm actual SonarQube Cloud quality gate.
+  - Archive actual logs, reports and recovery evidence.
+
+===============================================================================
+WHAT A REAL RUN MUST PRESERVE
+===============================================================================
+
+1. Real timestamps generated by the running process; include timezone.
+2. Run ID and unique event ID for every event.
+3. Agent name, task ID, input summary, tool calls and output summary.
+4. Actual command, working directory, exit code and duration.
+5. Actual Stryker JSON/HTML reports for each run.
+6. Actual test output and pass/fail counts.
+7. Tirion task record and code diff for each proposed change.
+8. Judge decision and evidence supporting that decision.
+9. State snapshots before and after interruption.
+10. SonarQube project URL and actual quality-gate response.
+11. Start and end timestamps proving six consecutive hours, if achieved.
+12. Never store API keys, tokens, passwords or other secrets in logs.
+
+END OF ILLUSTRATIVE SAMPLE
